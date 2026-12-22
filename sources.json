@@ -1,0 +1,65 @@
+{
+  "comment": "FongMi 在线配置的上游清单（按优先级）。update.mjs 每次按顺序检查，取第一个可用的单仓配置发布为 docs/config.json，后面的作为自动兜底。",
+  "sources": [
+    {
+      "id": "qist-jsm",
+      "name": "Qist·家庭电视 jsm",
+      "url": "https://qist.wyfc.qzz.io/jsm.json",
+      "alt": [
+        "https://raw.githubusercontent.com/qist/tvbox/master/jsm.json"
+      ],
+      "repo": "qist/tvbox",
+      "note": "约 1.4 万 star，长期日更；150+ 站点 + 5 组直播，电视端推荐。"
+    },
+    {
+      "id": "juhe-tvbox",
+      "name": "聚合精选·单仓",
+      "url": "https://cdn.jsdelivr.net/gh/zhuzhuyule/juhe-subhub@main/docs/tvbox.json",
+      "alt": [
+        "https://ofind.cn/juhe-subhub/tvbox.json"
+      ],
+      "repo": "zhuzhuyule/juhe-subhub",
+      "note": "每天自动检测并拼装；200+ 站点、几十组直播，单仓里已选好主源 jar。"
+    },
+    {
+      "id": "inliang-zijian",
+      "name": "Inliang·主配置 zijian",
+      "url": "https://cdn.jsdelivr.net/gh/Inliang/tvbox@main/zijian.json",
+      "alt": [
+        "https://raw.githubusercontent.com/Inliang/tvbox/main/zijian.json"
+      ],
+      "repo": "Inliang/tvbox",
+      "note": "125+ 站点 + 10 组直播，近期每日提交；有网页版接口库。"
+    },
+    {
+      "id": "hebijunge-fongmi",
+      "name": "盒子菌·FongMi 推荐版",
+      "url": "https://hebijunge.github.io/tvbox-config/ecosystems/fongmi/video-recommended.json",
+      "alt": [
+        "https://raw.githubusercontent.com/hebijunge/tvbox-config/main/dist/ecosystems/fongmi/video-recommended.json"
+      ],
+      "repo": "hebijunge/tvbox-config",
+      "note": "只放几个实测推荐的站，适合求稳；仓库每天自动实测出配置。"
+    },
+    {
+      "id": "jiusanzhou-tvbox",
+      "name": "zoe.im·TVBox 聚合",
+      "url": "https://cdn.jsdelivr.net/gh/jiusanzhou/tvbox@main/tvbox.json",
+      "alt": [
+        "https://zoe.im/tvbox/tvbox.json"
+      ],
+      "repo": "jiusanzhou/tvbox",
+      "note": "15 个精选站 + 9 组直播，自带站点健康状态和每日热榜。"
+    },
+    {
+      "id": "tvyuan-cms",
+      "name": "TvYuan·极简 CMS 版",
+      "url": "https://cdn.jsdelivr.net/gh/25175/tvyuan@master/tvbox.json",
+      "alt": [
+        "https://raw.githubusercontent.com/25175/tvyuan/master/tvbox.json"
+      ],
+      "repo": "25175/tvyuan",
+      "note": "每小时自动测速更新的纯净 CMS 站，10 个站、不依赖 JAR，适合兜底。"
+    }
+  ]
+}
