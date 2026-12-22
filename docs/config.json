@@ -2,54 +2,28 @@
   "spider": "https://qist.wyfc.qzz.io/jar/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
   "lives": [
     {
-      "name": "live",
-      "type": 0,
-      "url": "https://epg.pw/test_channels.m3u",
-      "playerType": 1,
-      "ua": "okhttp/3.8.1",
-      "timeout": 20,
-      "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}",
-      "logo": "https://logo.wyfc.qzz.io/{name}.png"
-    },
-    {
-      "name": "ipv6",
-      "type": 0,
-      "url": "https://qist.wyfc.qzz.io/tvboxtv.txt",
-      "playerType": 1,
-      "ua": "okhttp/3.8.1",
-      "timeout": 20,
-      "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}",
-      "logo": "https://logo.wyfc.qzz.io/{name}.png"
-    },
-    {
-      "name": "zbds",
-      "type": 0,
+      "name": "zbds·IPv4",
       "url": "https://live.zbds.top/tv/iptv4.m3u",
-      "playerType": 1,
       "ua": "okhttp/3.8.1",
-      "timeout": 20,
-      "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}",
-      "logo": "https://logo.wyfc.qzz.io/{name}.png"
+      "timeout": 20
     },
     {
-      "name": "cntv",
-      "type": 0,
+      "name": "CNTV·IPv4",
       "url": "https://peterhchina.github.io/iptv/CNTV-V4.m3u",
-      "playerType": 1,
       "ua": "okhttp/3.8.1",
-      "timeout": 20,
-      "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}",
-      "logo": "https://logo.wyfc.qzz.io/{name}.png"
+      "timeout": 20
     },
     {
       "name": "中文",
-      "type": 0,
       "url": "https://iptv-org.github.io/iptv/languages/zho.m3u",
-      "playerType": 1,
       "ua": "okhttp/3.8.1",
-      "timeout": 20,
-      "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}",
-      "logo": "https://logo.wyfc.qzz.io/{name}.png"
+      "timeout": 20
+    },
+    {
+      "name": "IPv6（需 IPv6 网络）",
+      "url": "https://qist.wyfc.qzz.io/tvboxtv.txt",
+      "ua": "okhttp/3.8.1",
+      "timeout": 20
     }
   ],
   "wallpaper": "https://wallpaper-1tg.pages.dev/",
