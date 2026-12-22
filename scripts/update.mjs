@@ -60,6 +60,18 @@ const SATELLITE_ORDER = ['北京卫视', '湖南卫视', '浙江卫视', '江苏
   '三沙卫视', '兵团卫视', '延边卫视', '厦门卫视', '海峡卫视', '大湾区卫视', '农林卫视', '安多卫视',
   '康巴卫视', '星空卫视', '少儿卫视', '珠江卫视', '南方卫视', '上海卫视', '福建海峡卫视', '内蒙古蒙语卫视'];
 
+// 轻量版点播配置默认没有豆瓣；把它补回来。脚本和依赖（dual.js / catvod.js）
+// 都放在本仓库 docs/douban 下，由 GitHub Pages 托管，不依赖第三方 CDN。
+const DOUBAN_SITE = {
+  key: 'drpy_js_豆瓣',
+  name: '搜索 • 豆瓣',
+  type: 3,
+  api: 'https://e-lites.github.io/my-fongmi/douban/js/douban.js',
+  searchable: 1,
+  quickSearch: 0,
+  changeable: 0,
+};
+
 function parseM3uEntries(text) {
   const out = [];
   let meta = '';
@@ -363,6 +375,11 @@ async function main() {
   if (chosen) {
     const counter = { n: 0 };
     const normalized = resolveValue(chosen.parsed, chosen.sourceUrl, counter);
+    // 轻量版上游没有豆瓣：补上豆瓣站点（已有时不重复加）。
+    if (Array.isArray(normalized.sites) && !normalized.sites.some((s) => /豆瓣/.test(s.name || '') || s.key === DOUBAN_SITE.key)) {
+      normalized.sites.push(DOUBAN_SITE);
+      console.log('已补上豆瓣站点：' + DOUBAN_SITE.name);
+    }
     // 直播源统一用实测可用的那一组（见 CURATED_LIVES），不再沿用上游的失效默认项。
     normalized.lives = CURATED_LIVES;
     chosen.entry.lives = CURATED_LIVES.length;
