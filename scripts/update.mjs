@@ -22,46 +22,154 @@ const DOCS = path.join(ROOT, 'docs');
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 
 /**
- * 内置直播源（按 2026-12-22 实测可用性人工排序）。
- *
- * 上游配置自带的 lives 里，排第一的 epg.pw 测试源基本已经连不上，
- * FongMi 默认又只选第一项，所以一进「直播」就全是黑屏/超时。
- * 这里统一换成实测能用的 IPv4 源，并把它们放在前面。
- * 如果某天这些源也失效了，改这里即可；点播部分不受影响。
+ * 内置直播只保留自建的「央视+卫视 蓝光」列表（docs/live.m3u）。
+ * 该列表由下面的 buildLiveM3u() 每次从两个维护中的上游自动生成：
+ *   - best-fan/iptv-sources 的 cn_all_status.m3u8：只取带 [1080] 标注的央视/卫视线路
+ *   - Inliang/tvbox 的 live-fast.m3u：补齐 best-fan 缺失的卫视和 4K 版本
+ * 其他频道全部不要；这份 m3u 只有「央视频道」「卫视频道」两个分组。
  */
 const CURATED_LIVES = [
   {
-    name: '流畅优选·央视频道全',
-    url: 'https://cdn.jsdelivr.net/gh/Inliang/tvbox@main/lib/live-fast.m3u',
+    name: '蓝光·央视+卫视',
+    url: 'https://e-lites.github.io/my-fongmi/live.m3u',
     ua: 'okhttp/3.8.1',
     timeout: 20,
     epg: 'https://epg.112114.xyz/?ch={name}&date={date}',
   },
-  {
-    name: 'zbds·IPv4',
-    url: 'https://live.zbds.top/tv/iptv4.m3u',
-    ua: 'okhttp/3.8.1',
-    timeout: 20,
-  },
-  {
-    name: 'CNTV·IPv4',
-    url: 'https://peterhchina.github.io/iptv/CNTV-V4.m3u',
-    ua: 'okhttp/3.8.1',
-    timeout: 20,
-  },
-  {
-    name: '中文',
-    url: 'https://iptv-org.github.io/iptv/languages/zho.m3u',
-    ua: 'okhttp/3.8.1',
-    timeout: 20,
-  },
-  {
-    name: 'IPv6（需 IPv6 网络）',
-    url: 'https://qist.wyfc.qzz.io/tvboxtv.txt',
-    ua: 'okhttp/3.8.1',
-    timeout: 20,
-  },
 ];
+
+const LIVE_SOURCES = {
+  bestfan: 'https://cdn.jsdelivr.net/gh/best-fan/iptv-sources@main/cn_all_status.m3u8',
+  inliang: 'https://cdn.jsdelivr.net/gh/Inliang/tvbox@main/lib/live-fast.m3u',
+};
+
+// best-fan 里广东卫视没有 1080 标注，这两条是 2026-12-22 实测能用的高码率线路。
+const LIVE_ADDONS = {
+  '广东卫视': [
+    'http://120.238.94.82:9901/tsfile/live/1009_1.m3u8',
+    'http://hmfs.f3322.net:3388/hls/11/index.m3u8',
+  ],
+};
+
+const CCTV_ORDER = ['CCTV1', 'CCTV2', 'CCTV3', 'CCTV4', 'CCTV5', 'CCTV6', 'CCTV7', 'CCTV8', 'CCTV9',
+  'CCTV10', 'CCTV11', 'CCTV12', 'CCTV13', 'CCTV14', 'CCTV15', 'CCTV16', 'CCTV17', 'CCTV5+', 'CCTV4K', 'CCTV8K'];
+const SATELLITE_ORDER = ['北京卫视', '湖南卫视', '浙江卫视', '江苏卫视', '东方卫视', '广东卫视', '深圳卫视',
+  '安徽卫视', '山东卫视', '天津卫视', '四川卫视', '湖北卫视', '河北卫视', '河南卫视', '江西卫视', '东南卫视',
+  '黑龙江卫视', '辽宁卫视', '吉林卫视', '云南卫视', '贵州卫视', '重庆卫视', '陕西卫视', '甘肃卫视',
+  '宁夏卫视', '青海卫视', '新疆卫视', '西藏卫视', '广西卫视', '山西卫视', '海南卫视', '内蒙古卫视',
+  '三沙卫视', '兵团卫视', '延边卫视', '厦门卫视', '海峡卫视', '大湾区卫视', '农林卫视', '安多卫视',
+  '康巴卫视', '星空卫视', '少儿卫视', '珠江卫视', '南方卫视', '上海卫视', '福建海峡卫视', '内蒙古蒙语卫视'];
+
+function parseM3uEntries(text) {
+  const out = [];
+  let meta = '';
+  for (const raw of String(text || '').split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (line.startsWith('#EXTINF')) { meta = line; continue; }
+    if (line.startsWith('#')) continue;
+    if (meta && /^https?:\/\//i.test(line)) { out.push({ meta, url: line }); meta = ''; }
+  }
+  return out;
+}
+
+function attrOf(extinf, key) {
+  const m = extinf.match(new RegExp('(?:^|\\s)' + key + '="([^"]*)"'));
+  return m ? m[1] : '';
+}
+
+function normalizeLiveName(raw) {
+  let n = String(raw || '').replace(/\s+/g, '').trim();
+  if (!n || n.includes('\uFFFD')) return '';
+  if (/^CCTV/i.test(n)) {
+    let m = n.match(/^CCTV-?(\d+\+?)$/i);
+    if (m) return 'CCTV' + m[1];
+    m = n.match(/^CCTV-?(4K|8K)$/i);
+    if (m) return 'CCTV' + m[1].toUpperCase();
+    return '';
+  }
+  return n;
+}
+
+function isSatelliteName(n) {
+  return /^[\u4e00-\u9fff]{2,8}卫视$/.test(n) || n === '海峡卫视';
+}
+
+/**
+ * 生成只含央视 + 卫视（优先 1080p 标注线路）的 M3U。
+ */
+function buildLiveM3u(bestfanText, inliangText) {
+  const channels = new Map();
+  const add = (group, name, url) => {
+    if (!group || !name || !url) return;
+    const key = group + '|' + name;
+    let ch = channels.get(key);
+    if (!ch) { ch = { group, name, urls: [] }; channels.set(key, ch); }
+    if (!ch.urls.includes(url)) ch.urls.push(url);
+  };
+
+  // 1) best-fan：只要 [1080]（含少数 [2160]）标注的央视/卫视线路。
+  for (const e of parseM3uEntries(bestfanText)) {
+    const group = attrOf(e.meta, 'group-title');
+    if (group !== '央视频道' && group !== '卫视频道') continue;
+    if (!/\[(?:1080|2160|4K|8K)\]/i.test(attrOf(e.meta, 'tvg-name'))) continue;
+    const name = normalizeLiveName(e.meta.substring(e.meta.lastIndexOf(',') + 1));
+    if (!name) continue;
+    if (group === '央视频道' && !CCTV_ORDER.includes(name)) continue;
+    if (group === '卫视频道' && !isSatelliteName(name)) continue;
+    add(group, name, e.url);
+  }
+
+  // 2) Inliang 流畅优选：补齐 best-fan 没覆盖到的卫视（北京卫视、三沙卫视和扩展卫视等）。
+  for (const e of parseM3uEntries(inliangText)) {
+    const group = attrOf(e.meta, 'group-title');
+    const raw = e.meta.substring(e.meta.lastIndexOf(',') + 1).trim();
+    if (group === '卫视频道') {
+      const name = normalizeLiveName(raw);
+      if (!name || !isSatelliteName(name)) continue;
+      // 这两个台在 Inliang 列表里只有一条已经超时的线路，先不要放进“全套”里凑数。
+      if (name === '海峡卫视' || name === '星空卫视') continue;
+      if (LIVE_ADDONS[name]) continue; // 用下面实测指定的线路
+      if (channels.has('卫视频道|' + name)) continue; // 已有 best-fan 的 1080 线路就不再混入
+      add('卫视频道', name, e.url);
+    } else if (group === '4K超清') {
+      let name = '';
+      let target = '卫视频道';
+      if (/^CCTV44K$/i.test(raw)) { name = 'CCTV4K'; target = '央视频道'; }
+      else if (/^CCTV88K$/i.test(raw)) { name = 'CCTV8K'; target = '央视频道'; }
+      else if (/^(?:东方|北京|江苏|浙江|湖南)卫视4K$/.test(raw)) {
+        if (raw === '湖南卫视4K') continue; // 2026-12-22 实测这个 302 没有 Location，暂不放
+        name = raw.replace(/4K$/, '');
+      }
+      if (!name) continue;
+      add(target, name, e.url);
+    }
+  }
+
+  // 3) 个别台的补位线路（实测可用、码率较高）。
+  for (const [name, urls] of Object.entries(LIVE_ADDONS)) for (const url of urls) add('卫视频道', name, url);
+
+  const cctv = [];
+  const sat = [];
+  for (const ch of channels.values()) (ch.group === '央视频道' ? cctv : sat).push(ch);
+  cctv.sort((a, b) => CCTV_ORDER.indexOf(a.name) - CCTV_ORDER.indexOf(b.name));
+  sat.sort((a, b) => {
+    const ia = SATELLITE_ORDER.indexOf(a.name); const ib = SATELLITE_ORDER.indexOf(b.name);
+    if (ia !== ib) return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+    return a.name.localeCompare(b.name);
+  });
+  const ordered = cctv.concat(sat);
+  const lines = ['#EXTM3U'];
+  let urlCount = 0;
+  for (const ch of ordered) {
+    for (const url of ch.urls) {
+      lines.push(`#EXTINF:-1 tvg-name="${ch.name}" group-title="${ch.group}",${ch.name}`);
+      lines.push(url);
+      urlCount++;
+    }
+  }
+  return { text: lines.join('\n') + '\n', channels: ordered.length, urls: urlCount, cctv: cctv.length, sat: sat.length };
+}
 
 async function fetchText(url, ms = 20000) {
   const t0 = Date.now();
@@ -267,6 +375,32 @@ async function main() {
     console.error('本次没有可用的单仓上游；保留上一次的 docs/config.json（如果存在）。');
   }
 
+  // 生成自有的「央视 + 卫视 蓝光」直播列表（只保留这两个分组）。
+  let liveStats = null;
+  try {
+    const [bf, il] = await Promise.all([fetchText(LIVE_SOURCES.bestfan), fetchText(LIVE_SOURCES.inliang)]);
+    if (bf.ok && il.ok) {
+      const live = buildLiveM3u(bf.text, il.text);
+      if (live.cctv >= 15 && live.sat >= 25) {
+        await fs.writeFile(path.join(DOCS, 'live.m3u'), live.text, 'utf8');
+        liveStats = {
+          updatedAt: new Date().toISOString(),
+          channels: live.channels,
+          urls: live.urls,
+          cctv: live.cctv,
+          satellite: live.sat,
+        };
+        console.log(`live.m3u ← 央视 ${live.cctv} 个 / 卫视 ${live.sat} 个，共 ${live.urls} 条线路（仅保留这两个分组）`);
+      } else {
+        console.error(`live.m3u 生成结果过少（央视 ${live.cctv} / 卫视 ${live.sat}），保留上一版。`);
+      }
+    } else {
+      console.error(`live.m3u 上游获取失败：bestfan=${bf.status || bf.error} inliang=${il.status || il.error}，保留上一版。`);
+    }
+  } catch (e) {
+    console.error('live.m3u 生成异常，保留上一版：' + e.message);
+  }
+
   const selected = chosen
     ? { id: chosen.entry.id, name: chosen.entry.name, url: chosen.sourceUrl, repo: chosen.entry.repo, sites: chosen.entry.sites, lives: chosen.entry.lives || 0 }
     : null;
@@ -277,6 +411,7 @@ async function main() {
     total: sources.length,
     okCount: sources.filter((s) => s.ok).length,
     selected,
+    live: liveStats,
     sources,
   };
 
