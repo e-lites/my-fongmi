@@ -2,35 +2,11 @@
   "spider": "https://qist.wyfc.qzz.io/jar/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
   "lives": [
     {
-      "name": "流畅优选·央视频道全",
-      "url": "https://cdn.jsdelivr.net/gh/Inliang/tvbox@main/lib/live-fast.m3u",
+      "name": "蓝光·央视+卫视",
+      "url": "https://e-lites.github.io/my-fongmi/live.m3u",
       "ua": "okhttp/3.8.1",
       "timeout": 20,
       "epg": "https://epg.112114.xyz/?ch={name}&date={date}"
-    },
-    {
-      "name": "zbds·IPv4",
-      "url": "https://live.zbds.top/tv/iptv4.m3u",
-      "ua": "okhttp/3.8.1",
-      "timeout": 20
-    },
-    {
-      "name": "CNTV·IPv4",
-      "url": "https://peterhchina.github.io/iptv/CNTV-V4.m3u",
-      "ua": "okhttp/3.8.1",
-      "timeout": 20
-    },
-    {
-      "name": "中文",
-      "url": "https://iptv-org.github.io/iptv/languages/zho.m3u",
-      "ua": "okhttp/3.8.1",
-      "timeout": 20
-    },
-    {
-      "name": "IPv6（需 IPv6 网络）",
-      "url": "https://qist.wyfc.qzz.io/tvboxtv.txt",
-      "ua": "okhttp/3.8.1",
-      "timeout": 20
     }
   ],
   "wallpaper": "https://wallpaper-1tg.pages.dev/",
