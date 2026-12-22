@@ -2,6 +2,16 @@
   "comment": "FongMi 在线配置的上游清单（按优先级）。update.mjs 每次按顺序检查，取第一个可用的单仓配置发布为 docs/config.json，后面的作为自动兜底。",
   "sources": [
     {
+      "id": "hebijunge-fongmi",
+      "name": "盒子菌·FongMi 推荐版",
+      "url": "https://hebijunge.github.io/tvbox-config/ecosystems/fongmi/video-recommended.json",
+      "alt": [
+        "https://raw.githubusercontent.com/hebijunge/tvbox-config/main/dist/ecosystems/fongmi/video-recommended.json"
+      ],
+      "repo": "hebijunge/tvbox-config",
+      "note": "只放几个实测推荐的站，适合求稳；仓库每天自动实测出配置。"
+    },
+    {
       "id": "qist-jsm",
       "name": "Qist·家庭电视 jsm",
       "url": "https://qist.wyfc.qzz.io/jsm.json",
@@ -30,16 +40,6 @@
       ],
       "repo": "Inliang/tvbox",
       "note": "125+ 站点 + 10 组直播，近期每日提交；有网页版接口库。"
-    },
-    {
-      "id": "hebijunge-fongmi",
-      "name": "盒子菌·FongMi 推荐版",
-      "url": "https://hebijunge.github.io/tvbox-config/ecosystems/fongmi/video-recommended.json",
-      "alt": [
-        "https://raw.githubusercontent.com/hebijunge/tvbox-config/main/dist/ecosystems/fongmi/video-recommended.json"
-      ],
-      "repo": "hebijunge/tvbox-config",
-      "note": "只放几个实测推荐的站，适合求稳；仓库每天自动实测出配置。"
     },
     {
       "id": "jiusanzhou-tvbox",
