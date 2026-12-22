@@ -1,18 +1,52 @@
 {
-  "generatedAt": "2026-12-22T07:29:22.988Z",
+  "generatedAt": "2026-12-22T08:21:32.787Z",
   "mode": "single",
   "total": 6,
   "okCount": 6,
   "selected": {
-    "id": "qist-jsm",
-    "name": "Qist·家庭电视 jsm",
-    "url": "https://qist.wyfc.qzz.io/jsm.json",
-    "repo": "qist/tvbox",
-    "sites": 152,
+    "id": "hebijunge-fongmi",
+    "name": "盒子菌·FongMi 推荐版",
+    "url": "https://hebijunge.github.io/tvbox-config/ecosystems/fongmi/video-recommended.json",
+    "repo": "hebijunge/tvbox-config",
+    "sites": 4,
     "lives": 1
   },
   "live": null,
   "sources": [
+    {
+      "id": "hebijunge-fongmi",
+      "name": "盒子菌·FongMi 推荐版",
+      "url": "https://hebijunge.github.io/tvbox-config/ecosystems/fongmi/video-recommended.json",
+      "alt": [
+        "https://raw.githubusercontent.com/hebijunge/tvbox-config/main/dist/ecosystems/fongmi/video-recommended.json"
+      ],
+      "repo": "hebijunge/tvbox-config",
+      "note": "只放几个实测推荐的站，适合求稳；仓库每天自动实测出配置。",
+      "ok": true,
+      "single": true,
+      "selected": true,
+      "checkedAt": "2026-12-22T08:21:31.384Z",
+      "status": 200,
+      "ms": 175,
+      "bytes": 921,
+      "kind": "config",
+      "sites": 4,
+      "lives": 1,
+      "hasSpider": false,
+      "attempts": [
+        {
+          "url": "https://hebijunge.github.io/tvbox-config/ecosystems/fongmi/video-recommended.json",
+          "ok": true,
+          "status": 200,
+          "ms": 175,
+          "bytes": 921
+        }
+      ],
+      "upstreamPushedAt": "2026-12-22T02:00:06Z",
+      "upstreamStars": 85,
+      "upstreamArchived": false,
+      "livesOverridden": true
+    },
     {
       "id": "qist-jsm",
       "name": "Qist·家庭电视 jsm",
@@ -24,28 +58,27 @@
       "note": "约 1.4 万 star，长期日更；150+ 站点 + 5 组直播，电视端推荐。",
       "ok": true,
       "single": true,
-      "selected": true,
-      "checkedAt": "2026-12-22T07:29:21.378Z",
+      "selected": false,
+      "checkedAt": "2026-12-22T08:21:31.740Z",
       "status": 200,
-      "ms": 380,
+      "ms": 139,
       "bytes": 41146,
       "kind": "config",
       "sites": 152,
-      "lives": 1,
+      "lives": 5,
       "hasSpider": true,
       "attempts": [
         {
           "url": "https://qist.wyfc.qzz.io/jsm.json",
           "ok": true,
           "status": 200,
-          "ms": 380,
+          "ms": 139,
           "bytes": 41146
         }
       ],
       "upstreamPushedAt": "2026-12-22T05:27:29Z",
-      "upstreamStars": 14080,
-      "upstreamArchived": false,
-      "livesOverridden": true
+      "upstreamStars": 14082,
+      "upstreamArchived": false
     },
     {
       "id": "juhe-tvbox",
@@ -59,9 +92,9 @@
       "ok": true,
       "single": true,
       "selected": false,
-      "checkedAt": "2026-12-22T07:29:21.721Z",
+      "checkedAt": "2026-12-22T08:21:31.990Z",
       "status": 200,
-      "ms": 136,
+      "ms": 35,
       "bytes": 125069,
       "kind": "config",
       "sites": 220,
@@ -72,7 +105,7 @@
           "url": "https://cdn.jsdelivr.net/gh/zhuzhuyule/juhe-subhub@main/docs/tvbox.json",
           "ok": true,
           "status": 200,
-          "ms": 136,
+          "ms": 35,
           "bytes": 125069
         }
       ],
@@ -92,9 +125,9 @@
       "ok": true,
       "single": true,
       "selected": false,
-      "checkedAt": "2026-12-22T07:29:21.988Z",
+      "checkedAt": "2026-12-22T08:21:32.272Z",
       "status": 200,
-      "ms": 83,
+      "ms": 13,
       "bytes": 39218,
       "kind": "config",
       "sites": 126,
@@ -105,45 +138,12 @@
           "url": "https://cdn.jsdelivr.net/gh/Inliang/tvbox@main/zijian.json",
           "ok": true,
           "status": 200,
-          "ms": 83,
+          "ms": 13,
           "bytes": 39218
         }
       ],
       "upstreamPushedAt": "2026-12-22T01:05:24Z",
       "upstreamStars": 42,
-      "upstreamArchived": false
-    },
-    {
-      "id": "hebijunge-fongmi",
-      "name": "盒子菌·FongMi 推荐版",
-      "url": "https://hebijunge.github.io/tvbox-config/ecosystems/fongmi/video-recommended.json",
-      "alt": [
-        "https://raw.githubusercontent.com/hebijunge/tvbox-config/main/dist/ecosystems/fongmi/video-recommended.json"
-      ],
-      "repo": "hebijunge/tvbox-config",
-      "note": "只放几个实测推荐的站，适合求稳；仓库每天自动实测出配置。",
-      "ok": true,
-      "single": true,
-      "selected": false,
-      "checkedAt": "2026-12-22T07:29:22.379Z",
-      "status": 200,
-      "ms": 193,
-      "bytes": 921,
-      "kind": "config",
-      "sites": 4,
-      "lives": 0,
-      "hasSpider": false,
-      "attempts": [
-        {
-          "url": "https://hebijunge.github.io/tvbox-config/ecosystems/fongmi/video-recommended.json",
-          "ok": true,
-          "status": 200,
-          "ms": 193,
-          "bytes": 921
-        }
-      ],
-      "upstreamPushedAt": "2026-12-22T02:00:06Z",
-      "upstreamStars": 85,
       "upstreamArchived": false
     },
     {
@@ -158,9 +158,9 @@
       "ok": true,
       "single": true,
       "selected": false,
-      "checkedAt": "2026-12-22T07:29:22.602Z",
+      "checkedAt": "2026-12-22T08:21:32.499Z",
       "status": 200,
-      "ms": 28,
+      "ms": 12,
       "bytes": 8488,
       "kind": "config",
       "sites": 15,
@@ -171,7 +171,7 @@
           "url": "https://cdn.jsdelivr.net/gh/jiusanzhou/tvbox@main/tvbox.json",
           "ok": true,
           "status": 200,
-          "ms": 28,
+          "ms": 12,
           "bytes": 8488
         }
       ],
@@ -191,9 +191,9 @@
       "ok": true,
       "single": true,
       "selected": false,
-      "checkedAt": "2026-12-22T07:29:22.984Z",
+      "checkedAt": "2026-12-22T08:21:32.785Z",
       "status": 200,
-      "ms": 172,
+      "ms": 80,
       "bytes": 2560,
       "kind": "config",
       "sites": 10,
@@ -204,7 +204,7 @@
           "url": "https://cdn.jsdelivr.net/gh/25175/tvyuan@master/tvbox.json",
           "ok": true,
           "status": 200,
-          "ms": 172,
+          "ms": 80,
           "bytes": 2560
         }
       ],
