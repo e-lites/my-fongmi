@@ -21,6 +21,41 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = path.join(ROOT, 'docs');
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 
+/**
+ * 内置直播源（按 2026-12-22 实测可用性人工排序）。
+ *
+ * 上游配置自带的 lives 里，排第一的 epg.pw 测试源基本已经连不上，
+ * FongMi 默认又只选第一项，所以一进「直播」就全是黑屏/超时。
+ * 这里统一换成实测能用的 IPv4 源，并把它们放在前面。
+ * 如果某天这些源也失效了，改这里即可；点播部分不受影响。
+ */
+const CURATED_LIVES = [
+  {
+    name: 'zbds·IPv4',
+    url: 'https://live.zbds.top/tv/iptv4.m3u',
+    ua: 'okhttp/3.8.1',
+    timeout: 20,
+  },
+  {
+    name: 'CNTV·IPv4',
+    url: 'https://peterhchina.github.io/iptv/CNTV-V4.m3u',
+    ua: 'okhttp/3.8.1',
+    timeout: 20,
+  },
+  {
+    name: '中文',
+    url: 'https://iptv-org.github.io/iptv/languages/zho.m3u',
+    ua: 'okhttp/3.8.1',
+    timeout: 20,
+  },
+  {
+    name: 'IPv6（需 IPv6 网络）',
+    url: 'https://qist.wyfc.qzz.io/tvboxtv.txt',
+    ua: 'okhttp/3.8.1',
+    timeout: 20,
+  },
+];
+
 async function fetchText(url, ms = 20000) {
   const t0 = Date.now();
   try {
@@ -213,9 +248,14 @@ async function main() {
   if (chosen) {
     const counter = { n: 0 };
     const normalized = resolveValue(chosen.parsed, chosen.sourceUrl, counter);
+    // 直播源统一用实测可用的那一组（见 CURATED_LIVES），不再沿用上游的失效默认项。
+    normalized.lives = CURATED_LIVES;
+    chosen.entry.lives = CURATED_LIVES.length;
+    chosen.entry.livesOverridden = true;
     const left = JSON.stringify(normalized).match(/"\.\.?\//g);
     await fs.writeFile(path.join(DOCS, 'config.json'), JSON.stringify(normalized, null, 2) + '\n', 'utf8');
     console.log(`config.json ← ${chosen.entry.name}（${chosen.entry.sites} 站），已把 ${counter.n} 处相对路径按原地址补全` + (left ? `，仍有 ${left.length} 处未补全` : ''));
+    console.log(`内置直播已换成 ${CURATED_LIVES.length} 个实测源：${CURATED_LIVES.map((x) => x.name).join(' / ')}`);
   } else {
     console.error('本次没有可用的单仓上游；保留上一次的 docs/config.json（如果存在）。');
   }
