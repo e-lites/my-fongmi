@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T13:20:40.963Z",
+  "generatedAt": "2026-12-22T19:13:07.823Z",
   "mode": "single",
   "total": 6,
   "okCount": 6,
@@ -25,9 +25,9 @@
       "ok": true,
       "single": true,
       "selected": true,
-      "checkedAt": "2026-12-22T13:20:39.877Z",
+      "checkedAt": "2026-12-22T19:13:05.915Z",
       "status": 200,
-      "ms": 207,
+      "ms": 175,
       "bytes": 921,
       "kind": "config",
       "sites": 4,
@@ -38,7 +38,7 @@
           "url": "https://hebijunge.github.io/tvbox-config/ecosystems/fongmi/video-recommended.json",
           "ok": true,
           "status": 200,
-          "ms": 207,
+          "ms": 175,
           "bytes": 921
         }
       ],
@@ -59,9 +59,9 @@
       "ok": true,
       "single": true,
       "selected": false,
-      "checkedAt": "2026-12-22T13:20:40.267Z",
+      "checkedAt": "2026-12-22T19:13:06.266Z",
       "status": 200,
-      "ms": 234,
+      "ms": 135,
       "bytes": 41146,
       "kind": "config",
       "sites": 152,
@@ -72,12 +72,12 @@
           "url": "https://qist.wyfc.qzz.io/jsm.json",
           "ok": true,
           "status": 200,
-          "ms": 234,
+          "ms": 135,
           "bytes": 41146
         }
       ],
       "upstreamPushedAt": "2026-12-22T05:27:29Z",
-      "upstreamStars": 14091,
+      "upstreamStars": 14095,
       "upstreamArchived": false
     },
     {
@@ -92,9 +92,9 @@
       "ok": true,
       "single": true,
       "selected": false,
-      "checkedAt": "2026-12-22T13:20:40.462Z",
+      "checkedAt": "2026-12-22T19:13:06.554Z",
       "status": 200,
-      "ms": 42,
+      "ms": 77,
       "bytes": 125069,
       "kind": "config",
       "sites": 220,
@@ -105,12 +105,12 @@
           "url": "https://cdn.jsdelivr.net/gh/zhuzhuyule/juhe-subhub@main/docs/tvbox.json",
           "ok": true,
           "status": 200,
-          "ms": 42,
+          "ms": 77,
           "bytes": 125069
         }
       ],
       "upstreamPushedAt": "2026-12-21T22:56:57Z",
-      "upstreamStars": 16,
+      "upstreamStars": 17,
       "upstreamArchived": false
     },
     {
@@ -125,9 +125,9 @@
       "ok": true,
       "single": true,
       "selected": false,
-      "checkedAt": "2026-12-22T13:20:40.634Z",
+      "checkedAt": "2026-12-22T19:13:06.804Z",
       "status": 200,
-      "ms": 9,
+      "ms": 26,
       "bytes": 39218,
       "kind": "config",
       "sites": 126,
@@ -138,11 +138,11 @@
           "url": "https://cdn.jsdelivr.net/gh/Inliang/tvbox@main/zijian.json",
           "ok": true,
           "status": 200,
-          "ms": 9,
+          "ms": 26,
           "bytes": 39218
         }
       ],
-      "upstreamPushedAt": "2026-12-22T01:05:24Z",
+      "upstreamPushedAt": "2026-12-22T14:37:15Z",
       "upstreamStars": 42,
       "upstreamArchived": false
     },
@@ -158,9 +158,9 @@
       "ok": true,
       "single": true,
       "selected": false,
-      "checkedAt": "2026-12-22T13:20:40.802Z",
+      "checkedAt": "2026-12-22T19:13:07.586Z",
       "status": 200,
-      "ms": 9,
+      "ms": 578,
       "bytes": 8488,
       "kind": "config",
       "sites": 15,
@@ -171,11 +171,11 @@
           "url": "https://cdn.jsdelivr.net/gh/jiusanzhou/tvbox@main/tvbox.json",
           "ok": true,
           "status": 200,
-          "ms": 9,
+          "ms": 578,
           "bytes": 8488
         }
       ],
-      "upstreamPushedAt": "2026-12-22T12:15:31Z",
+      "upstreamPushedAt": "2026-12-22T14:43:42Z",
       "upstreamStars": 36,
       "upstreamArchived": false
     },
@@ -191,9 +191,9 @@
       "ok": true,
       "single": true,
       "selected": false,
-      "checkedAt": "2026-12-22T13:20:40.960Z",
+      "checkedAt": "2026-12-22T19:13:07.821Z",
       "status": 200,
-      "ms": 8,
+      "ms": 15,
       "bytes": 2560,
       "kind": "config",
       "sites": 10,
@@ -204,7 +204,7 @@
           "url": "https://cdn.jsdelivr.net/gh/25175/tvyuan@master/tvbox.json",
           "ok": true,
           "status": 200,
-          "ms": 8,
+          "ms": 15,
           "bytes": 2560
         }
       ],
