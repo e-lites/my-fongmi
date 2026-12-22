@@ -4,7 +4,9 @@ const API = "https://frodo.douban.com/rexxar/api/v2";
 const KEY = "apikey=0ac44ae016490db2204ce0a042db2916";
 const SUGGEST = "https://movie.douban.com/j/subject_suggest";
 const USER_ID = "2297669";
-const LIMIT = 30;
+const LIMIT = 50;
+const HOME_LIMIT = 30;
+const CACHE_TTL = 120000;
 
 // 豆瓣接口要求小程序 UA + 指定 Referer；这里通过 dual.js 的 headers 覆盖默认 UA，
 // 其余默认头会保留。
@@ -15,15 +17,16 @@ const HEADERS = {
 };
 
 const CLASSES = [
-    {type_id: "interests", type_name: "我的豆瓣"},
     {type_id: "hot_gaia", type_name: "热门电影"},
     {type_id: "tv_hot", type_name: "热播剧集"},
     {type_id: "show_hot", type_name: "热播综艺"},
     {type_id: "tv_animation", type_name: "热门动漫"},
     {type_id: "movie", type_name: "电影筛选"},
     {type_id: "tv", type_name: "电视剧筛选"},
+    {type_id: "movie_top250", type_name: "豆瓣Top250"},
     {type_id: "rank_list_movie", type_name: "电影榜单"},
-    {type_id: "rank_list_tv", type_name: "电视剧榜单"}
+    {type_id: "rank_list_tv", type_name: "电视剧榜单"},
+    {type_id: "interests", type_name: "我的豆瓣"}
 ];
 
 const YEARS = ["2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2010年代", "2000年代", "90年代", "80年代", "70年代", "60年代", "更早"];
@@ -153,6 +156,21 @@ function opts(extra) {
     return {headers: Object.assign({}, HEADERS, extra || {})};
 }
 
+// 轻量内存缓存：同一个页面/分类短时间内重复进入时直接秒开。
+// 只缓存当前 JS 上下文里的结果，进程重启后自动失效，不会占存储。
+const memCache = {};
+
+function cacheGet(key) {
+    const hit = memCache[key];
+    if (hit && Date.now() - hit.time < CACHE_TTL) return hit.value;
+    return null;
+}
+
+function cachePut(key, value) {
+    memCache[key] = {time: Date.now(), value: value};
+    return value;
+}
+
 // 豆瓣图片有防盗链，直接请求返回 418；App 支持在图片 URL 后追加 @Referer=。
 function picOf(item) {
     if (!item) return "";
@@ -174,11 +192,15 @@ function remarkOf(item) {
 function cardOf(item) {
     const name = item.title || (item.target && item.target.title) || "";
     if (!name) return null;
+    const remarks = [];
+    if (item.year) remarks.push(String(item.year));
+    const remark = remarkOf(item);
+    if (remark) remarks.push(remark);
     return {
         vod_id: "msearch:" + name,
         vod_name: name,
         vod_pic: picOf(item),
-        vod_remarks: remarkOf(item)
+        vod_remarks: remarks.join(" ")
     };
 }
 
@@ -203,27 +225,74 @@ function resultOf(data, rows, page) {
     };
 }
 
+let homeInflight = null;
+
+// 首页一次并发拉取 5 个榜单再合并去重：比原来只有 20 条多得多，且并发等待总耗时几乎不变。
+async function loadHomeList() {
+    const hit = cacheGet("home:list");
+    if (hit) return hit;
+    if (homeInflight) return homeInflight;
+    homeInflight = (async () => {
+        const sources = [
+            API + "/subject_collection/subject_real_time_hotest/items?start=0&count=" + HOME_LIMIT + "&" + KEY,
+            API + "/movie/hot_gaia?area=" + encodeURIComponent("全部") + "&sort=recommend&start=0&count=" + HOME_LIMIT + "&" + KEY,
+            API + "/subject_collection/tv_hot/items?start=0&count=" + HOME_LIMIT + "&" + KEY,
+            API + "/subject_collection/show_hot/items?start=0&count=" + HOME_LIMIT + "&" + KEY,
+            API + "/subject_collection/tv_animation/items?start=0&count=" + HOME_LIMIT + "&" + KEY
+        ];
+        const datasets = await Promise.all(sources.map(async (url) => {
+            try {
+                return await getJSON(url, opts());
+            } catch (e) {
+                return null;
+            }
+        }));
+        const seen = {};
+        const list = [];
+        for (const data of datasets) {
+            if (!data) continue;
+            const rows = data.subject_collection_items || data.items || [];
+            for (const item of rows) {
+                if (!item || (item.type !== "movie" && item.type !== "tv")) continue;
+                const card = cardOf(item);
+                if (!card || seen[card.vod_name]) continue;
+                seen[card.vod_name] = 1;
+                list.push(card);
+            }
+        }
+        if (list.length) cachePut("home:list", list);
+        return list;
+    })();
+    try {
+        return await homeInflight;
+    } finally {
+        homeInflight = null;
+    }
+}
+
 const logic = {
     async init() {
     },
 
     async homeContent() {
-        const d = await getJSON(API + "/subject_collection/subject_real_time_hotest/items?start=0&count=" + LIMIT + "&" + KEY, opts());
-        const rows = d.subject_collection_items || [];
+        const list = await loadHomeList();
         return {
             class: CLASSES,
             filters: FILTERS,
-            list: rows.filter(it => it && (it.type === "movie" || it.type === "tv")).map(cardOf).filter(Boolean)
+            list: list
         };
     },
 
     async homeVideoContent() {
-        return {list: []};
+        return {list: await loadHomeList()};
     },
 
     async categoryContent(tid, pg, filter, extend) {
         const page = parseInt(pg, 10) || 1;
         const ext = extend || {};
+        const cacheKey = "cat:" + tid + ":" + page + ":" + JSON.stringify(ext);
+        const cached = cacheGet(cacheKey);
+        if (cached) return cached;
         const start = (page - 1) * LIMIT;
         let data = {};
         let rows = [];
@@ -256,17 +325,27 @@ const logic = {
             const url = API + "/subject_collection/" + rank + "/items?start=" + start + "&count=" + LIMIT + "&" + KEY;
             data = await getJSON(url, opts());
             rows = data.subject_collection_items || [];
+        } else if (tid === "movie_top250") {
+            const url = API + "/subject_collection/movie_top250/items?start=" + start + "&count=" + LIMIT + "&" + KEY;
+            data = await getJSON(url, opts());
+            rows = data.subject_collection_items || [];
         } else if (tid === "movie" || tid === "tv") {
             const sort = pick(ext, "sort") || "T";
             let cats;
             let tags;
             if (tid === "movie") {
-                cats = {"类型": pick(ext, "类型"), "地区": pick(ext, "地区")};
-                tags = tagsOf(ext, ["类型", "地区", "年代"]);
+                const kind = pick(ext, "类型");
+                const area = pick(ext, "地区");
+                cats = {"类型": kind || "全部类型", "地区": area || "全部地区"};
+                // 豆瓣 recommend 接口不带基础标签时只回 9 条；补上“电影”标签才返回完整列表。
+                tags = ["电影", kind, area, pick(ext, "年代")].filter(Boolean).join(",");
             } else {
+                const kind = pick(ext, "类型") || "电视剧";
                 const form = pick(ext, "电视剧形式") || pick(ext, "综艺形式");
-                cats = {"类型": pick(ext, "类型"), "形式": form, "地区": pick(ext, "地区")};
-                tags = tagsOf(ext, ["类型", "电视剧形式", "综艺形式", "地区", "年代", "平台"]);
+                const area = pick(ext, "地区");
+                cats = {"类型": kind, "形式": form, "地区": area || "全部地区"};
+                // 同上：默认不带标签时内容极少，补上基础类型标签。
+                tags = [kind, form, area, pick(ext, "年代"), pick(ext, "平台")].filter(Boolean).join(",");
             }
             const url = API + "/" + tid + "/recommend?tags=" + encodeURIComponent(tags)
                 + "&sort=" + sort + "&refresh=0&selected_categories=" + encodeURIComponent(JSON.stringify(cats))
@@ -275,28 +354,65 @@ const logic = {
             rows = data.items || [];
         }
 
-        return resultOf(data, rows, page);
+        const result = resultOf(data, rows, page);
+        cachePut(cacheKey, result);
+        return result;
     },
 
     async searchContent(wd, quick, pg) {
-        const url = SUGGEST + "?q=" + encodeURIComponent(wd);
-        const rows = await getJSON(url, {headers: {"User-Agent": DEFAULT_UA}});
-        return {
-            page: 1,
-            pagecount: 1,
-            limit: rows.length,
-            total: rows.length,
-            list: rows.map(it => {
-                const name = it.title || it.sub_title || "";
+        const keyword = String(wd || "").trim();
+        const page = parseInt(pg, 10) || 1;
+        if (!keyword) return {page: 1, pagecount: 1, limit: 0, total: 0, list: []};
+        const cacheKey = "search:" + keyword + ":" + page;
+        const cached = cacheGet(cacheKey);
+        if (cached) return cached;
+        const start = (page - 1) * LIMIT;
+
+        // 原来的 suggest 接口一个关键词只回几条且不能翻页；改用带 total 的 rexxar 搜索接口，一页 50 条。
+        try {
+            const data = await getJSON(API + "/search/movie?q=" + encodeURIComponent(keyword)
+                + "&start=" + start + "&count=" + LIMIT + "&" + KEY, opts());
+            const rows = Array.isArray(data.items) ? data.items : [];
+            const list = rows.map((it) => {
+                const t = it.target || {};
+                const name = t.title || "";
                 if (!name) return null;
+                const pic = t.cover_url ? t.cover_url + "@Referer=https://movie.douban.com/" : "";
+                const remarks = [];
+                if (t.year) remarks.push(String(t.year));
+                if (t.rating && t.rating.value) remarks.push(String(t.rating.value));
+                if (it.type_name) remarks.push(it.type_name);
+                return {vod_id: "msearch:" + name, vod_name: name, vod_pic: pic, vod_remarks: remarks.join(" ")};
+            }).filter(Boolean);
+            const total = parseInt(data.total, 10) || list.length;
+            const result = {page: page, pagecount: Math.ceil(total / LIMIT) || 1, limit: LIMIT, total: total, list: list};
+            if (list.length) cachePut(cacheKey, result);
+            return result;
+        } catch (e) {
+            // 搜索接口失败时回退到原来的 suggest 接口。
+            try {
+                const rows = await getJSON(SUGGEST + "?q=" + encodeURIComponent(keyword), {headers: {"User-Agent": DEFAULT_UA}});
+                const arr = Array.isArray(rows) ? rows : [];
                 return {
-                    vod_id: "msearch:" + name,
-                    vod_name: name,
-                    vod_pic: it.img ? it.img + "@Referer=https://movie.douban.com/" : "",
-                    vod_remarks: [it.year, it.episode ? it.episode + "集" : ""].filter(Boolean).join(" ")
+                    page: 1,
+                    pagecount: 1,
+                    limit: arr.length,
+                    total: arr.length,
+                    list: arr.map(it => {
+                        const name = it.title || it.sub_title || "";
+                        if (!name) return null;
+                        return {
+                            vod_id: "msearch:" + name,
+                            vod_name: name,
+                            vod_pic: it.img ? it.img + "@Referer=https://movie.douban.com/" : "",
+                            vod_remarks: [it.year, it.episode ? it.episode + "集" : ""].filter(Boolean).join(" ")
+                        };
+                    }).filter(Boolean)
                 };
-            }).filter(Boolean)
-        };
+            } catch (e2) {
+                return {page: 1, pagecount: 1, limit: 0, total: 0, list: []};
+            }
+        }
     },
 
     async detailContent(ids) {
