@@ -375,9 +375,12 @@ async function main() {
     console.error('本次没有可用的单仓上游；保留上一次的 docs/config.json（如果存在）。');
   }
 
-  // 生成自有的「央视 + 卫视 蓝光」直播列表（只保留这两个分组）。
+  // 直播列表现在用人工逐条测速后的精选版 docs/live.m3u。
+  // 它已经存在时不再从上游自动覆盖，避免上游刷新把刚刚淘汰的慢线路又带回来。
   let liveStats = null;
-  try {
+  const hasCuratedLive = await fs.access(path.join(DOCS, 'live.m3u')).then(() => true, () => false);
+  if (hasCuratedLive) console.log('保留测速精选的 docs/live.m3u（不自动覆盖）');
+  else try {
     const [bf, il] = await Promise.all([fetchText(LIVE_SOURCES.bestfan), fetchText(LIVE_SOURCES.inliang)]);
     if (bf.ok && il.ok) {
       const live = buildLiveM3u(bf.text, il.text);
