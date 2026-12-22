@@ -31,6 +31,13 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
  */
 const CURATED_LIVES = [
   {
+    name: '流畅优选·央视频道全',
+    url: 'https://cdn.jsdelivr.net/gh/Inliang/tvbox@main/lib/live-fast.m3u',
+    ua: 'okhttp/3.8.1',
+    timeout: 20,
+    epg: 'https://epg.112114.xyz/?ch={name}&date={date}',
+  },
+  {
     name: 'zbds·IPv4',
     url: 'https://live.zbds.top/tv/iptv4.m3u',
     ua: 'okhttp/3.8.1',
