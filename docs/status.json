@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T07:29:47.226Z",
+  "generatedAt": "2026-12-23T13:20:37.201Z",
   "mode": "single",
   "total": 6,
   "okCount": 6,
@@ -25,9 +25,9 @@
       "ok": true,
       "single": true,
       "selected": true,
-      "checkedAt": "2026-12-23T07:29:45.311Z",
+      "checkedAt": "2026-12-23T13:20:35.468Z",
       "status": 200,
-      "ms": 157,
+      "ms": 119,
       "bytes": 1435,
       "kind": "config",
       "sites": 4,
@@ -38,12 +38,12 @@
           "url": "https://hebijunge.github.io/tvbox-config/ecosystems/fongmi/video-recommended.json",
           "ok": true,
           "status": 200,
-          "ms": 157,
+          "ms": 119,
           "bytes": 1435
         }
       ],
       "upstreamPushedAt": "2026-12-23T00:30:34Z",
-      "upstreamStars": 85,
+      "upstreamStars": 87,
       "upstreamArchived": false,
       "livesOverridden": true
     },
@@ -59,9 +59,9 @@
       "ok": true,
       "single": true,
       "selected": false,
-      "checkedAt": "2026-12-23T07:29:45.710Z",
+      "checkedAt": "2026-12-23T13:20:35.778Z",
       "status": 200,
-      "ms": 244,
+      "ms": 163,
       "bytes": 41181,
       "kind": "config",
       "sites": 152,
@@ -72,12 +72,12 @@
           "url": "https://qist.wyfc.qzz.io/jsm.json",
           "ok": true,
           "status": 200,
-          "ms": 244,
+          "ms": 163,
           "bytes": 41181
         }
       ],
-      "upstreamPushedAt": "2026-12-23T05:26:05Z",
-      "upstreamStars": 14108,
+      "upstreamPushedAt": "2026-12-23T12:24:59Z",
+      "upstreamStars": 14120,
       "upstreamArchived": false
     },
     {
@@ -92,10 +92,10 @@
       "ok": true,
       "single": true,
       "selected": false,
-      "checkedAt": "2026-12-23T07:29:45.908Z",
+      "checkedAt": "2026-12-23T13:20:36.241Z",
       "status": 200,
-      "ms": 40,
-      "bytes": 125069,
+      "ms": 303,
+      "bytes": 125055,
       "kind": "config",
       "sites": 220,
       "lives": 60,
@@ -105,8 +105,8 @@
           "url": "https://cdn.jsdelivr.net/gh/zhuzhuyule/juhe-subhub@main/docs/tvbox.json",
           "ok": true,
           "status": 200,
-          "ms": 40,
-          "bytes": 125069
+          "ms": 303,
+          "bytes": 125055
         }
       ],
       "upstreamPushedAt": "2026-12-22T21:22:56Z",
@@ -125,9 +125,9 @@
       "ok": true,
       "single": true,
       "selected": false,
-      "checkedAt": "2026-12-23T07:29:46.421Z",
+      "checkedAt": "2026-12-23T13:20:36.517Z",
       "status": 200,
-      "ms": 357,
+      "ms": 92,
       "bytes": 39218,
       "kind": "config",
       "sites": 126,
@@ -138,7 +138,7 @@
           "url": "https://cdn.jsdelivr.net/gh/Inliang/tvbox@main/zijian.json",
           "ok": true,
           "status": 200,
-          "ms": 357,
+          "ms": 92,
           "bytes": 39218
         }
       ],
@@ -158,9 +158,9 @@
       "ok": true,
       "single": true,
       "selected": false,
-      "checkedAt": "2026-12-23T07:29:47.058Z",
+      "checkedAt": "2026-12-23T13:20:36.854Z",
       "status": 200,
-      "ms": 488,
+      "ms": 180,
       "bytes": 8488,
       "kind": "config",
       "sites": 15,
@@ -171,11 +171,11 @@
           "url": "https://cdn.jsdelivr.net/gh/jiusanzhou/tvbox@main/tvbox.json",
           "ok": true,
           "status": 200,
-          "ms": 488,
+          "ms": 180,
           "bytes": 8488
         }
       ],
-      "upstreamPushedAt": "2026-12-23T06:56:34Z",
+      "upstreamPushedAt": "2026-12-23T11:54:39Z",
       "upstreamStars": 36,
       "upstreamArchived": false
     },
@@ -191,10 +191,10 @@
       "ok": true,
       "single": true,
       "selected": false,
-      "checkedAt": "2026-12-23T07:29:47.224Z",
+      "checkedAt": "2026-12-23T13:20:37.199Z",
       "status": 200,
-      "ms": 11,
-      "bytes": 2393,
+      "ms": 178,
+      "bytes": 2536,
       "kind": "config",
       "sites": 10,
       "lives": 0,
@@ -204,11 +204,11 @@
           "url": "https://cdn.jsdelivr.net/gh/25175/tvyuan@master/tvbox.json",
           "ok": true,
           "status": 200,
-          "ms": 11,
-          "bytes": 2393
+          "ms": 178,
+          "bytes": 2536
         }
       ],
-      "upstreamPushedAt": "2026-12-23T00:52:50Z",
+      "upstreamPushedAt": "2026-12-23T07:30:14Z",
       "upstreamStars": 216,
       "upstreamArchived": false
     }
