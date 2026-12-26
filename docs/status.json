@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T19:02:09.276Z",
+  "generatedAt": "2026-12-26T01:22:16.800Z",
   "mode": "single",
   "total": 6,
   "okCount": 6,
@@ -25,10 +25,10 @@
       "ok": true,
       "single": true,
       "selected": true,
-      "checkedAt": "2026-12-25T19:02:06.116Z",
+      "checkedAt": "2026-12-26T01:22:15.946Z",
       "status": 200,
-      "ms": 180,
-      "bytes": 921,
+      "ms": 220,
+      "bytes": 904,
       "kind": "config",
       "sites": 4,
       "lives": 1,
@@ -38,8 +38,8 @@
           "url": "https://hebijunge.github.io/tvbox-config/ecosystems/fongmi/video-recommended.json",
           "ok": true,
           "status": 200,
-          "ms": 180,
-          "bytes": 921
+          "ms": 220,
+          "bytes": 904
         }
       ],
       "livesOverridden": true
@@ -56,9 +56,9 @@
       "ok": true,
       "single": true,
       "selected": false,
-      "checkedAt": "2026-12-25T19:02:06.270Z",
+      "checkedAt": "2026-12-26T01:22:16.077Z",
       "status": 200,
-      "ms": 136,
+      "ms": 112,
       "bytes": 41532,
       "kind": "config",
       "sites": 154,
@@ -69,7 +69,7 @@
           "url": "https://qist.wyfc.qzz.io/jsm.json",
           "ok": true,
           "status": 200,
-          "ms": 136,
+          "ms": 112,
           "bytes": 41532
         }
       ]
@@ -86,9 +86,9 @@
       "ok": true,
       "single": true,
       "selected": false,
-      "checkedAt": "2026-12-25T19:02:06.507Z",
+      "checkedAt": "2026-12-26T01:22:16.417Z",
       "status": 200,
-      "ms": 219,
+      "ms": 323,
       "bytes": 125055,
       "kind": "config",
       "sites": 220,
@@ -99,7 +99,7 @@
           "url": "https://cdn.jsdelivr.net/gh/zhuzhuyule/juhe-subhub@main/docs/tvbox.json",
           "ok": true,
           "status": 200,
-          "ms": 219,
+          "ms": 323,
           "bytes": 125055
         }
       ]
@@ -116,9 +116,9 @@
       "ok": true,
       "single": true,
       "selected": false,
-      "checkedAt": "2026-12-25T19:02:09.080Z",
+      "checkedAt": "2026-12-26T01:22:16.448Z",
       "status": 200,
-      "ms": 2557,
+      "ms": 13,
       "bytes": 39218,
       "kind": "config",
       "sites": 126,
@@ -129,7 +129,7 @@
           "url": "https://cdn.jsdelivr.net/gh/Inliang/tvbox@main/zijian.json",
           "ok": true,
           "status": 200,
-          "ms": 2557,
+          "ms": 13,
           "bytes": 39218
         }
       ]
@@ -146,9 +146,9 @@
       "ok": true,
       "single": true,
       "selected": false,
-      "checkedAt": "2026-12-25T19:02:09.176Z",
+      "checkedAt": "2026-12-26T01:22:16.628Z",
       "status": 200,
-      "ms": 79,
+      "ms": 160,
       "bytes": 8488,
       "kind": "config",
       "sites": 15,
@@ -159,7 +159,7 @@
           "url": "https://cdn.jsdelivr.net/gh/jiusanzhou/tvbox@main/tvbox.json",
           "ok": true,
           "status": 200,
-          "ms": 79,
+          "ms": 160,
           "bytes": 8488
         }
       ]
@@ -176,9 +176,9 @@
       "ok": true,
       "single": true,
       "selected": false,
-      "checkedAt": "2026-12-25T19:02:09.274Z",
+      "checkedAt": "2026-12-26T01:22:16.798Z",
       "status": 200,
-      "ms": 82,
+      "ms": 153,
       "bytes": 2507,
       "kind": "config",
       "sites": 10,
@@ -189,7 +189,7 @@
           "url": "https://cdn.jsdelivr.net/gh/25175/tvyuan@master/tvbox.json",
           "ok": true,
           "status": 200,
-          "ms": 82,
+          "ms": 153,
           "bytes": 2507
         }
       ]
